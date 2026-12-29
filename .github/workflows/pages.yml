@@ -1,0 +1,50 @@
+name: Publish PowerTypes
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 8 27 * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Refresh generation records
+        id: refresh
+        continue-on-error: ${{ github.event_name == 'push' }}
+        run: python3 scripts/data.py
+      - name: Use checked-in data if Ember is unavailable on push
+        if: steps.refresh.outcome == 'failure' && github.event_name == 'push'
+        run: |
+          echo "::warning::Publishing checked-in snapshot after refresh failed."
+          git restore docs/generation.json
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

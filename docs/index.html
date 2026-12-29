@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore seven power plant designs, compare construction and production costs, and replay electricity generation data around the world.">
+  <title>PowerTypes · Plant explorer</title>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="shell header">
+  <a class="brand" href="#explore"><img src="./assets/mark.svg" alt="">PowerTypes</a>
+  <nav aria-label="Main">
+    <a href="#explore"><i data-icon="layers"></i>Plant explorer</a>
+    <a href="#compare"><i data-icon="chart-column"></i>Compare</a>
+    <a href="#global"><i data-icon="globe"></i>Global mix</a>
+  </nav>
+  <div class="tools">
+    <button class="text" data-act="method" aria-label="Methodology and sources"><i data-icon="book-open"></i><span>Methodology</span></button>
+    <span class="separator"></span>
+    <button id="theme" class="icon" data-act="theme" aria-label="Toggle dark theme"></button>
+  </div>
+</div></header>
+<main class="shell" id="app"><noscript>Enable JavaScript to run this interactive model.</noscript></main>
+<footer class="shell"><span>PowerTypes &nbsp;·&nbsp; Educational estimates in 2023 US dollars</span>
+<button class="text" data-act="method">Sources and assumptions <i data-icon="arrow-up-right"></i></button></footer>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+</body>
+</html>
